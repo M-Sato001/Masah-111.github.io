@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio｜佐藤 誠大 / SATO MASAHIRO</title>
+<meta name="description" content="ネットワーク分野・AI活用・アプリ開発に取り組む学生 佐藤誠大のポートフォリオ。">
+<style>
+  :root{
+    --bg:#f7f9fb;
+    --surface:#ffffff;
+    --text:#141b26;
+    --text-soft:#56616f;
+    --border:#dde3ea;
+    --border-strong:#c3ccd6;
+    --accent:#1f4fd6;
+    --accent-soft:#eaf0ff;
+    --accent-2:#0d8f8d;
+    --shadow:0 1px 0 rgba(20,30,50,.04),0 6px 20px rgba(20,30,50,.05);
+    --radius:6px;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  section{padding:96px 0}
+
+  /* ===== Header ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:saturate(180%) blur(12px);
+    background:rgba(247,249,251,.85);
+    border-bottom:1px solid var(--border-strong);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;letter-spacing:.02em;font-size:1.05rem;font-family:"SFMono-Regular",Consolas,monospace}
+  .logo span{color:var(--accent)}
+  .nav-right{display:flex;align-items:center;gap:22px}
+  .nav ul{display:flex;gap:26px;list-style:none}
+  .nav ul a{color:var(--text-soft);font-size:.9rem;font-weight:600;transition:color .2s}
+  .nav ul a:hover{color:var(--accent)}
+  .lang-btn{
+    background:var(--surface);border:1px solid var(--border-strong);color:var(--text);
+    font-weight:700;font-size:.82rem;padding:7px 13px;border-radius:var(--radius);cursor:pointer;
+    font-family:"SFMono-Regular",Consolas,monospace;letter-spacing:.02em;transition:border-color .2s,background .2s;
+  }
+  .lang-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .menu-btn{display:none;background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--text)}
+
+  /* ===== Hero ===== */
+  .hero{padding:120px 0 88px;position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      linear-gradient(var(--border) 1px,transparent 1px),
+      linear-gradient(90deg,var(--border) 1px,transparent 1px);
+    background-size:40px 40px;
+    -webkit-mask-image:radial-gradient(680px 360px at 80% 0%,#000,transparent 75%);
+    mask-image:radial-gradient(680px 360px at 80% 0%,#000,transparent 75%);
+    opacity:.6;
+  }
+  .eyebrow{
+    display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.16em;
+    color:var(--accent);background:var(--accent-soft);border:1px solid #cfdcff;
+    padding:6px 13px;border-radius:var(--radius);margin-bottom:22px;
+    font-family:"SFMono-Regular",Consolas,monospace;
+  }
+  .hero h1{font-size:clamp(2.1rem,5.2vw,3.5rem);line-height:1.22;font-weight:800;letter-spacing:-.01em}
+  .hero h1 .accent{color:var(--accent)}
+  .hero p.lead{margin-top:22px;font-size:1.1rem;color:var(--text-soft);max-width:640px}
+  .hero .cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 26px;border-radius:var(--radius);font-weight:700;font-size:.94rem;
+    transition:transform .15s ease,box-shadow .2s ease,background .2s,border-color .2s;
+  }
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(31,79,214,.26)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(31,79,214,.32)}
+  .btn-ghost{background:var(--surface);color:var(--text);border:1px solid var(--border-strong);box-shadow:var(--shadow)}
+  .btn-ghost:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent)}
+
+  /* ===== Section heading ===== */
+  .sec-head{margin-bottom:52px}
+  .sec-head .kicker{font-size:.8rem;font-weight:700;letter-spacing:.16em;color:var(--accent-2);text-transform:uppercase;font-family:"SFMono-Regular",Consolas,monospace}
+  .sec-head h2{font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:800;margin-top:10px;letter-spacing:-.01em}
+  .sec-head p{color:var(--text-soft);margin-top:12px;max-width:640px}
+
+  /* ===== About ===== */
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start}
+  .about-grid p{color:var(--text-soft);margin-bottom:16px}
+  .about-grid p strong{color:var(--text)}
+  .facts{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);border-left:3px solid var(--accent)}
+  .facts dl{display:grid;grid-template-columns:auto 1fr;gap:14px 18px}
+  .facts dt{font-weight:700;color:var(--accent);font-size:.88rem}
+  .facts dd{color:var(--text-soft);font-size:.92rem}
+
+  /* ===== Skills ===== */
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .skill-card{background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);transition:transform .18s,border-color .2s}
+  .skill-card:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .skill-card .ico{width:44px;height:44px;border-radius:var(--radius);background:var(--accent-soft);border:1px solid #cfdcff;display:grid;place-items:center;font-size:1.35rem;margin-bottom:16px}
+  .skill-card h3{font-size:1.1rem;font-weight:800;margin-bottom:8px}
+  .skill-card p{color:var(--text-soft);font-size:.92rem}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{font-size:.76rem;font-weight:600;color:var(--text-soft);background:#eef2f6;border:1px solid var(--border);padding:4px 10px;border-radius:4px;font-family:"SFMono-Regular",Consolas,monospace}
+
+  /* ===== Works ===== */
+  .works{display:grid;gap:26px}
+  .work{
+    background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);
+    display:grid;grid-template-columns:1.05fr 1.35fr;
+    transition:transform .18s,box-shadow .25s;
+  }
+  .work:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(20,30,50,.1)}
+  .work.featured{border-color:var(--accent)}
+  .work-visual{
+    background:
+      linear-gradient(var(--border) 1px,transparent 1px),
+      linear-gradient(90deg,var(--border) 1px,transparent 1px),
+      linear-gradient(135deg,#eef2ff,#e6fbfa);
+    background-size:22px 22px,22px 22px,100% 100%;
+    display:flex;align-items:center;justify-content:center;padding:40px;position:relative;min-height:240px;
+    border-right:1px solid var(--border);
+  }
+  .work-badge{position:absolute;top:14px;left:14px;font-size:.7rem;font-weight:800;letter-spacing:.1em;color:#fff;background:var(--accent);padding:5px 11px;border-radius:4px;font-family:"SFMono-Regular",Consolas,monospace}
+  .mock{
+    width:100%;max-width:280px;background:#fff;border-radius:var(--radius);border:1px solid var(--border-strong);
+    box-shadow:0 12px 34px rgba(20,30,50,.16);overflow:hidden;
+  }
+  .mock .bar{height:30px;background:#f3f5f9;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;padding:0 12px}
+  .mock .bar i{width:9px;height:9px;border-radius:2px;background:#d7dde5;display:inline-block}
+  .mock .body{padding:16px}
+  .mock .body .q{font-size:.72rem;font-weight:700;color:var(--text);margin-bottom:10px}
+  .mock .body .opt{font-size:.68rem;color:var(--text-soft);background:#f6f8fb;border:1px solid var(--border);border-radius:4px;padding:7px 10px;margin-bottom:7px}
+  .mock .body .opt.ok{background:var(--accent-soft);border-color:#c5d5ff;color:var(--accent);font-weight:700}
+  .mock .body .formula{font-family:"Times New Roman",serif;font-style:italic;font-size:.9rem;text-align:center;color:var(--text);margin:4px 0 12px}
+  .work-body{padding:34px 36px;display:flex;flex-direction:column}
+  .work-body h3{font-size:1.35rem;font-weight:800;letter-spacing:-.01em}
+  .work-body .sub{color:var(--accent);font-weight:700;font-size:.88rem;margin-top:4px;font-family:"SFMono-Regular",Consolas,monospace}
+  .work-body p{color:var(--text-soft);margin-top:14px;font-size:.94rem}
+  .work-body .tags{margin-top:auto;padding-top:18px}
+  .work-links{display:flex;gap:14px;margin-top:20px;flex-wrap:wrap}
+  .work-links a{font-weight:700;font-size:.88rem;color:var(--accent);display:inline-flex;align-items:center;gap:6px}
+  .work-links a:hover{text-decoration:underline}
+
+  .work-badge.net{background:var(--accent-2)}
+  .term{width:100%;max-width:290px;background:#0f1420;border:1px solid #263349;border-radius:var(--radius);box-shadow:0 12px 34px rgba(20,30,50,.22);overflow:hidden;font-family:"SFMono-Regular",Consolas,monospace}
+  .term .bar{height:28px;background:#161d2b;border-bottom:1px solid #263349;display:flex;align-items:center;gap:6px;padding:0 11px}
+  .term .bar i{width:9px;height:9px;border-radius:2px;background:#2c3a52;display:inline-block}
+  .term .body{padding:14px 15px;font-size:.66rem;line-height:1.7;color:#a9b4c2}
+  .term .body .cmd{color:#7dd3fc}
+  .term .body .ok{color:#4ade80}
+  .term .body .mut{color:#5a6678}
+  .work.placeholder{grid-template-columns:1fr;border-style:dashed;border-color:var(--border-strong);background:#fbfcfe;box-shadow:none}
+  .work.placeholder:hover{transform:none;box-shadow:none}
+  .work.placeholder .work-body{align-items:center;text-align:center;padding:48px 36px}
+  .work.placeholder h3{color:var(--text-soft)}
+  .work.placeholder p{max-width:420px}
+
+  /* ===== Contact ===== */
+  .contact{text-align:center}
+  .contact .box{
+    background:var(--surface);
+    border:1px solid var(--border-strong);border-top:3px solid var(--accent);
+    border-radius:var(--radius);padding:64px 32px;box-shadow:var(--shadow);
+  }
+  .contact h2{font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:800}
+  .contact p{color:var(--text-soft);margin-top:14px}
+  .contact .links{display:flex;gap:14px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+
+  footer{padding:40px 0;text-align:center;color:var(--text-soft);font-size:.84rem;border-top:1px solid var(--border-strong);font-family:"SFMono-Regular",Consolas,monospace}
+
+  /* ===== Reveal animation ===== */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===== Responsive ===== */
+  @media(max-width:860px){
+    .about-grid{grid-template-columns:1fr}
+    .skills-grid{grid-template-columns:1fr}
+    .work{grid-template-columns:1fr}
+    .work-visual{min-height:200px;border-right:0;border-bottom:1px solid var(--border)}
+    .nav ul{
+      position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;
+      background:var(--surface);border-bottom:1px solid var(--border-strong);
+      max-height:0;overflow:hidden;transition:max-height .3s ease;
+    }
+    .nav ul.open{max-height:320px}
+    .nav ul li{border-top:1px solid var(--border)}
+    .nav ul a{display:block;padding:16px 24px}
+    .menu-btn{display:block}
+    section{padding:72px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav wrap">
+    <div class="logo">Sato<span>.dev</span></div>
+    <div class="nav-right">
+      <ul id="nav-list" onclick="this.classList.remove('open')">
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#works" data-i18n="nav.works">Works</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+      <button class="lang-btn" id="lang-btn" onclick="toggleLang()">EN</button>
+      <button class="menu-btn" aria-label="menu" onclick="document.getElementById('nav-list').classList.toggle('open')">☰</button>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">NETWORK · AI · SOFTWARE</span>
+    <h1 data-i18n="hero.title">ネットワークと<span class="accent">AI</span>で、<br>実際に動くものをつくる。</h1>
+    <p class="lead" data-i18n="hero.lead">
+      ネットワーク分野の研究職を志す学生です。興味を持ったことは「作って公開する」ところまでやり切ることを大切にしています。AIを活用した学習ツールを個人開発し、実際に世界へ公開しています。
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#works" data-i18n="hero.cta1">制作物を見る →</a>
+      <a class="btn btn-ghost" href="#contact" data-i18n="hero.cta2">連絡する</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== About ===== -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker" data-i18n="about.kicker">About</div>
+      <h2 data-i18n="about.h2">自己紹介</h2>
+    </div>
+    <div class="about-grid reveal">
+      <div>
+        <p data-i18n="about.p1">
+          <strong>佐藤 誠大（SATO MASAHIRO）</strong>です。麗澤大学に在籍し、<strong>ネットワーク分野</strong>に強い関心を持っています。将来はネットワークの<strong>研究職</strong>を目指し、通信・分散システムの仕組みを深く理解することを目標にしています。
+        </p>
+        <p data-i18n="about.p2">
+          学びを座学だけで終わらせず、<strong>手を動かして形にする</strong>ことを重視しています。AI（大規模言語モデル）を活用したツール開発では、企画・実装・公開・運用までを一人でやり切り、実際のユーザーに使ってもらう経験を積んできました。
+        </p>
+        <p data-i18n="about.p3">
+          「なぜ動くのか」を突き詰める姿勢と、「まず作って試す」実行力の両方を大切にしています。
+        </p>
+      </div>
+      <div class="facts">
+        <dl>
+          <dt data-i18n="facts.dt1">専攻</dt><dd data-i18n="facts.dd1">麗澤大学（在学中）</dd>
+          <dt data-i18n="facts.dt2">志望</dt><dd data-i18n="facts.dd2">ネットワーク研究職</dd>
+          <dt data-i18n="facts.dt3">興味</dt><dd data-i18n="facts.dd3">ネットワーク / 通信 / 分散システム</dd>
+          <dt data-i18n="facts.dt4">得意</dt><dd data-i18n="facts.dd4">AI・LLM活用 / 個人開発</dd>
+          <dt data-i18n="facts.dt5">スタンス</dt><dd data-i18n="facts.dd5">作って公開するまでやり切る</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Skills ===== -->
+<section id="skills" style="background:var(--surface);border-top:1px solid var(--border-strong);border-bottom:1px solid var(--border-strong)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker" data-i18n="skills.kicker">Skills</div>
+      <h2 data-i18n="skills.h2">できること</h2>
+      <p data-i18n="skills.p">現在の得意領域と、今後さらに深めていきたい分野です。</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="ico">🌐</div>
+        <h3 data-i18n="skill1.h">ネットワーク</h3>
+        <p data-i18n="skill1.p">通信・分散システムの仕組みに強い関心。研究職を志望し、基礎から体系的に学習を深めています。</p>
+        <div class="tags"><span class="tag">TCP/IP</span><span class="tag" data-i18n="skill1.t2">分散システム</span><span class="tag" data-i18n="skill1.t3">研究志向</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="ico">🤖</div>
+        <h3 data-i18n="skill2.h">AI・LLM活用</h3>
+        <p data-i18n="skill2.p">Claude / Gemini API を用いたアプリ開発。プロンプト設計、ストリーミング、コスト最適化まで実践。</p>
+        <div class="tags"><span class="tag">Claude API</span><span class="tag">Gemini API</span><span class="tag" data-i18n="skill2.t3">プロンプト設計</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="ico">🛠️</div>
+        <h3 data-i18n="skill3.h">アプリ・ツール開発</h3>
+        <p data-i18n="skill3.p">企画から実装・公開まで一貫して形にする力。単一ファイルHTMLでの実用ツール開発に習熟。</p>
+        <div class="tags"><span class="tag">HTML/CSS/JS</span><span class="tag">Git / GitHub</span><span class="tag">REST API</span><span class="tag">Fetch / JSON</span><span class="tag">IndexedDB</span><span class="tag">GitHub Pages</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Works ===== -->
+<section id="works">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker" data-i18n="works.kicker">Works</div>
+      <h2 data-i18n="works.h2">制作物</h2>
+      <p data-i18n="works.p">これまでに作り、実際に公開しているプロダクトです。</p>
+    </div>
+
+    <div class="works">
+      <article class="work featured reveal">
+        <div class="work-visual">
+          <span class="work-badge">FEATURED</span>
+          <div class="mock" aria-hidden="true">
+            <div class="bar"><i></i><i></i><i></i></div>
+            <div class="body">
+              <div class="q">問1. 次の逆三角関数の値は？</div>
+              <div class="formula">θ = tan⁻¹(b / a)</div>
+              <div class="opt">選択肢 A</div>
+              <div class="opt ok">選択肢 B ✓</div>
+              <div class="opt">選択肢 C</div>
+            </div>
+          </div>
+        </div>
+        <div class="work-body">
+          <h3 data-i18n="work1.h">AIQuiz — AI学習クイズ生成アプリ</h3>
+          <div class="sub" data-i18n="work1.sub">個人開発 / 企画・実装・公開・運用</div>
+          <p data-i18n="work1.p">
+            PDF教材をアップロードすると、AI（Claude / Gemini）が内容を読み取り、自動で問題を生成・採点してくれる学習ツール。数式表示（KaTeX）、数式キーボード、AIによる同値判定採点、オフライン再開（IndexedDB）、試験モード、問題プールなどを単一ファイルHTMLで実装。企画から公開・運用改善まで一人で担当しました。開発にはClaude CodeなどのAIツールも活用しています。
+          </p>
+          <div class="tags">
+            <span class="tag">HTML/CSS/JS</span><span class="tag">Claude API</span><span class="tag">Gemini API</span>
+            <span class="tag">KaTeX</span><span class="tag">pdf.js</span><span class="tag">IndexedDB</span>
+          </div>
+          <div class="work-links">
+            <a href="https://masah-111.github.io/AIQuiz-app/ai_quiz_app_v5.html" target="_blank" rel="noopener" data-i18n="work1.l1">▶ 公開サイトを開く</a>
+            <a href="https://github.com/Masah-111/AIQuiz-app" target="_blank" rel="noopener" data-i18n="work1.l2">＜＞ GitHub リポジトリ</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work reveal">
+        <div class="work-visual">
+          <span class="work-badge net">NETWORK · C</span>
+          <div class="term" aria-hidden="true">
+            <div class="bar"><i></i><i></i><i></i></div>
+            <div class="body">
+              <span class="cmd">$ gcc server.c -o server -lws2_32</span><br>
+              <span class="cmd">$ ./server 8080</span><br>
+              tiny-httpd listening on<br>
+              <span class="mut">  http://localhost:8080/</span><br><br>
+              [127.0.0.1]<br>
+              &nbsp;&nbsp;GET&nbsp;&nbsp;/index.html&nbsp;&nbsp;-&gt; <span class="ok">200</span><br>
+              &nbsp;&nbsp;GET&nbsp;&nbsp;/../server.c&nbsp;-&gt; <span class="ok">403</span>
+            </div>
+          </div>
+        </div>
+        <div class="work-body">
+          <h3 data-i18n="work2.h">tiny-httpd — 自作HTTPサーバ</h3>
+          <div class="sub" data-i18n="work2.sub">個人開発 / ネットワーク・低レイヤ学習</div>
+          <p data-i18n="work2.p">
+            ApacheやnginxなどのフレームワークやWebサーバを使わず、C言語でTCPソケットから自作したHTTP/1.1サーバ。<code>socket / bind / listen / accept</code> から始め、<strong>IPv4/IPv6デュアルスタック・keep-alive・chunked本文・条件付きGET(304)・複数Range(multipart/byteranges)・gzip圧縮・ゼロコピー送信</strong>を実装。並行処理は<strong>3方式</strong>（スレッド／epoll＋スレッドプール／<strong>非ブロッキング状態機械</strong>）。特に非ブロッキング版は<strong>Slowloris攻撃500本を受けながら単一スレッドで平然と応答</strong>します（プール版は100本で停止）。イベント通知は<strong>epoll(Linux)とkqueue(macOS/BSD)を抽象化</strong>し、1つのコードで両対応。防御は<strong>三層パストラバーサル検査・Landlockサンドボックス・per-IPレート制限・リクエストスマグリング拒否・Slowloris対策・TLS(OpenSSL)・権限降格</strong>。
+            <br><br>
+            計測から<strong>Nagle/遅延ACKによる約43msの遅延を発見し、TCP_NODELAYでレイテンシを0.23msへ（約188倍改善）</strong>。<strong>42項目の統合テスト・ファジング・ASan/UBSan・静的解析・HTTPS疎通をCI(GitHub Actions)で全自動検証</strong>しています。
+          </p>
+          <div class="tags">
+            <span class="tag">C</span><span class="tag">TCP Socket</span><span class="tag">HTTP/1.1</span>
+            <span class="tag">Winsock / POSIX</span><span class="tag">IPv4 / IPv6</span><span class="tag">epoll / C10K</span><span class="tag" data-i18n="work2.t6">非ブロッキングI/O</span><span class="tag">TLS (OpenSSL)</span><span class="tag">Landlock</span><span class="tag">ASan / Fuzzing</span><span class="tag">CI / 42 tests</span><span class="tag" data-i18n="work2.t5">セキュリティ</span>
+          </div>
+          <div class="work-links">
+            <a href="https://github.com/Masah-111/tiny-httpd" target="_blank" rel="noopener" data-i18n="work2.l1">＜＞ GitHub リポジトリ</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work placeholder reveal">
+        <div class="work-body">
+          <h3 data-i18n="work3.h">+ さらに制作物を追加予定</h3>
+          <p data-i18n="work3.p">ネットワーク分野（通信・プロトコル・分散システム）の学習を進めながら、制作物を継続的に追加していきます。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="box reveal">
+      <h2 data-i18n="contact.h2">お問い合わせ</h2>
+      <p data-i18n="contact.p">インターン・採用のご連絡、制作物へのご質問などお気軽にどうぞ。GitHub からご連絡ください。</p>
+      <div class="links">
+        <a class="btn btn-primary" href="https://github.com/Masah-111" target="_blank" rel="noopener" data-i18n="contact.l1">＜＞ GitHub プロフィール</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> SATO MASAHIRO — Portfolio
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ===== i18n ===== */
+  const I18N = {
+    en:{
+      "nav.about":"About","nav.skills":"Skills","nav.works":"Works","nav.contact":"Contact",
+      "hero.title":"Building things that <span class='accent'>actually run</span>,<br>with networks and AI.",
+      "hero.lead":"A student aiming for a research career in networking. I value carrying an idea all the way through to a published product. I build AI-powered learning tools on my own and ship them to real users.",
+      "hero.cta1":"View my work →","hero.cta2":"Get in touch",
+      "about.kicker":"About","about.h2":"About Me",
+      "about.p1":"I'm <strong>SATO MASAHIRO</strong>, a student at Reitaku University with a strong interest in <strong>networking</strong>. My goal is a <strong>research career</strong> in networks, deeply understanding how communication and distributed systems work.",
+      "about.p2":"I care about not stopping at theory but <strong>building things with my own hands</strong>. In AI (large language model) tool development, I handle everything from planning to implementation, release, and operation on my own, gaining experience with real users.",
+      "about.p3":"I value both the drive to understand \"why it works\" and the execution to \"build and try it first.\"",
+      "facts.dt1":"Major","facts.dd1":"Reitaku University (enrolled)",
+      "facts.dt2":"Goal","facts.dd2":"Network research career",
+      "facts.dt3":"Interests","facts.dd3":"Networking / Communication / Distributed systems",
+      "facts.dt4":"Strengths","facts.dd4":"AI &amp; LLM / Personal development",
+      "facts.dt5":"Stance","facts.dd5":"See it through to release",
+      "skills.kicker":"Skills","skills.h2":"What I Can Do","skills.p":"My current strengths and the areas I want to deepen further.",
+      "skill1.h":"Networking","skill1.p":"Deep interest in how communication and distributed systems work. Aiming for a research career and building knowledge systematically from the fundamentals.",
+      "skill1.t2":"Distributed sys.","skill1.t3":"Research-minded",
+      "skill2.h":"AI &amp; LLM","skill2.p":"App development using the Claude / Gemini APIs. Hands-on with prompt design, streaming, and cost optimization.",
+      "skill2.t3":"Prompt design",
+      "skill3.h":"App &amp; Tool Dev","skill3.p":"The ability to take an idea from planning to implementation and release. Skilled at building practical single-file HTML tools.",
+      "works.kicker":"Works","works.h2":"Projects","works.p":"Products I've built and actually published.",
+      "work1.h":"AIQuiz — AI Study-Quiz Generator","work1.sub":"Solo project / plan · build · ship · operate",
+      "work1.p":"Upload a PDF study material and AI (Claude / Gemini) reads it and automatically generates and grades questions. Built as a single-file HTML app with math rendering (KaTeX), a math keyboard, AI equivalence grading, offline resume (IndexedDB), exam mode, and a question pool. I handled everything from planning to release and operational improvements alone. I also used AI tools such as Claude Code during development.",
+      "work1.l1":"▶ Open live site","work1.l2":"＜＞ GitHub repo",
+      "work2.h":"tiny-httpd — HTTP Server from Scratch","work2.sub":"Solo project / networking &amp; low-level learning",
+      "work2.p":"An HTTP/1.1 server written from scratch in C — no Apache, nginx, or any framework. Starting from <code>socket / bind / listen / accept</code>, it implements <strong>dual-stack IPv4/IPv6, keep-alive, chunked bodies, conditional GET (304), multi-range responses (multipart/byteranges), gzip, and zero-copy sends</strong>. Concurrency comes in <strong>three models</strong> (threads, epoll + a thread pool, and a <strong>non-blocking state machine</strong>). The non-blocking reactor keeps answering normally <strong>on a single thread while 500 Slowloris connections are held open</strong> — the pool edition stops serving at 100. Readiness notification is abstracted over <strong>epoll (Linux) and kqueue (macOS/BSD)</strong>, so one implementation runs on both. Defenses include <strong>three-layer path-traversal validation, a Landlock sandbox, per-IP rate limiting, request-smuggling rejection, Slowloris protection, TLS (OpenSSL), and privilege dropping</strong>.<br><br>Profiling uncovered a <strong>~43 ms per-request stall from the Nagle/delayed-ACK interaction; TCP_NODELAY brought latency to 0.23 ms — about a 188x improvement</strong>. Everything is verified in CI by <strong>42 integration tests, fuzzing, ASan/UBSan, static analysis, and an HTTPS end-to-end check</strong>.",
+      "work2.t5":"Security","work2.t6":"Non-blocking I/O","work2.l1":"＜＞ GitHub repo",
+      "work3.h":"+ More projects coming","work3.p":"I'll keep adding projects as I deepen my study of networking (communication, protocols, distributed systems).",
+      "contact.h2":"Contact","contact.p":"Feel free to reach out about internships, hiring, or questions about my work — please get in touch via GitHub.",
+      "contact.l1":"＜＞ GitHub profile"
+    }
+  };
+
+  // capture original Japanese HTML as the "ja" baseline
+  const nodes = document.querySelectorAll('[data-i18n]');
+  const JA = {};
+  nodes.forEach(n=>{ JA[n.getAttribute('data-i18n')] = n.innerHTML; });
+
+  let currentLang = 'ja';
+  function applyLang(lang){
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    nodes.forEach(n=>{
+      const key = n.getAttribute('data-i18n');
+      if(lang === 'en'){ if(I18N.en[key] !== undefined) n.innerHTML = I18N.en[key]; }
+      else { n.innerHTML = JA[key]; }
+    });
+    document.getElementById('lang-btn').textContent = (lang === 'en') ? '日本語' : 'EN';
+    try{ localStorage.setItem('pf-lang', lang); }catch(e){}
+  }
+  function toggleLang(){ applyLang(currentLang === 'ja' ? 'en' : 'ja'); }
+
+  // restore saved language preference
+  try{
+    const saved = localStorage.getItem('pf-lang');
+    if(saved === 'en') applyLang('en');
+  }catch(e){}
+
+  /* ===== scroll reveal ===== */
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
