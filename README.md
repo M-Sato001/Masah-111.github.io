@@ -3,7 +3,7 @@
 ネットワーク分野の研究職を志す学生のポートフォリオサイト。
 単一の HTML ファイルで作り、日本語と英語を切り替えられる。
 
-**公開先**: https://masah-111.github.io/
+**公開先**: https://m-sato001.github.io/Masah-111.github.io/
 
 *A single-file portfolio site with Japanese/English switching, built by a student
 aiming for a research career in networking.*
@@ -20,8 +20,8 @@ aiming for a research career in networking.*
 
 | 制作物 | 内容 |
 |---|---|
-| [tiny-httpd](https://github.com/Masah-111/tiny-httpd) | C 言語で TCP ソケットから自作した HTTP/1.1 サーバ |
-| [AIQuiz](https://github.com/Masah-111/AIQuiz-app) | PDF 教材から AI が問題を生成・採点する学習ツール |
+| [tiny-httpd](https://github.com/M-Sato001/tiny-httpd) | C 言語で TCP ソケットから自作した HTTP/1.1 サーバ |
+| [AIQuiz](https://github.com/M-Sato001/AIQuiz-app) | PDF 教材から AI が問題を生成・採点する学習ツール |
 
 ## ライセンス
 
